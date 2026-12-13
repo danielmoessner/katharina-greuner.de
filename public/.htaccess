@@ -1,5 +1,5 @@
 ErrorDocument 404 /404.html
-DirectorySlash Off
+DirectorySlash On
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -12,9 +12,9 @@ DirectorySlash Off
   RewriteRule ^seminar/yoga/?$ /yoga/ [R=301,L]
   RewriteRule ^seminar/qi-gong/?$ /qi-gong/ [R=301,L]
 
-  # Redirect extensionless URLs to trailing-slash URL if static folder exists.
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+  # Redirect exported directories to their trailing-slash URL.
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
   RewriteRule ^(.+[^/])$ /$1/ [R=301,L]
 
   # Serve index.html when a directory with trailing slash is requested
